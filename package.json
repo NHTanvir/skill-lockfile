@@ -1,0 +1,41 @@
+{
+  "name": "skill-lockfile",
+  "version": "0.1.0",
+  "description": "A lockfile for agent skills: declare, pin to exact commits, install and verify. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "keywords": [
+    "agent-skills",
+    "lockfile",
+    "skill-md",
+    "supply-chain-security",
+    "reproducible-builds"
+  ],
+  "bin": {
+    "skill-lockfile": "lib/cli.js"
+  },
+  "files": [
+    "lib",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "format": "biome check --write .",
+    "check": "biome check . && tsc --noEmit && vitest run",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
